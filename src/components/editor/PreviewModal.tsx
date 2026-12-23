@@ -1,4 +1,5 @@
 import { convertFileSrc } from '@tauri-apps/api/core';
+import { useBackdropClose } from '@my-tauri-plugins/web-ui-utils/react';
 import { t } from '../../i18n';
 import { PreviewState } from '../../types';
 
@@ -12,9 +13,10 @@ function fileBaseName(path: string): string {
 }
 
 export default function PreviewModal({ preview, onClose }: Props) {
+  const backdropRef = useBackdropClose<HTMLDivElement>(onClose);
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+    <div ref={backdropRef} className="modal-overlay">
+      <div className="modal-box">
         <div className="modal-header">
           <span className="modal-title">{t('preview.title')}</span>
           <span className="modal-file" title={preview.filePath}>{fileBaseName(preview.filePath)}</span>
